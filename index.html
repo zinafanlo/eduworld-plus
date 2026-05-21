@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <meta name="MobileOptimized" content="320">
+    <title>Internet Download Manager (IDM)</title>
+    <style>
+    body{line-height:1.4em;font-size:16px;font-family:Arial, Helvetica, sans-serif;color:#ffffff;background:#007700;}
+        html, body, span, div, p, a, table, tbody, td, h1, h2, h3, h4, h5, img, form, font, strong, b, i, dl, dt, dd, ol, ul, li, dl, dd, dt, iframe, label, blockquote, input, button{padding:0;margin:0;list-style:none;font-size:inherit;}
+        header{background:#663399;box-sizing:border-box;-webkit-box-sizing:border-box;}
+        img{
+	vertical-align: middle;
+	border: none;
+	text-align: center;
+}
+        .img{max-width:100%;max-height:100%;}
+        img.logo{
+	width: 300px;
+	height: 539px;
+	background-image: url(./images/sprite.png);
+	background-position: 0px 0px;
+}
+        img.facebook{width:79px;height:79px;background:url('./images/sprite.png') -10px -76px;}
+        img.youtube{width:79px;height:79px;background:url('./images/sprite.png') -110px -76px;}
+        img.twitter{width:79px;height:79px;background:url('./images/sprite.png') -211px -76px;}
+        img.video{width:32px;height:32px;background:url('./images/sprite.png') -0px -156px;}
+        img.music{width:32px;height:32px;background:url('./images/sprite.png') -32px -156px;}
+        img.wallpaper{width:32px;height:32px;background:url('./images/sprite.png') -64px -156px;}
+        img.android{width:32px;height:32px;background:url('./images/sprite.png') -96px -156px;}
+        img.news{width:32px;height:32px;background:url('./images/sprite.png') -128px -156px;}
+        img.entertain{width:32px;height:32px;background:url('./images/sprite.png') -160px -156px;}
+        img.life{width:32px;height:32px;background:url('./images/sprite.png') -192px -156px;}
+        img.moresites{width:32px;height:32px;background:url('./images/sprite.png') -224px -156px;}
+        img.searcher_arrow{width:32px;height:32px;background:url('./images/sprite.png') -256px -156px;}
+        .clearfix:after{visibility:hidden;display:block;font-size:0;content:"";clear:both;height:0;}
+        .clearfix{zoom:1;}
+        .search{height:35px;padding-right:78px;position:relative;margin:0px 10px 4px;}
+        .search input{width:100%;height:26px;box-sizing:border-box;-webkit-box-sizing:border-box;padding:2px 4px;border:1px #3399FF solid;border-radius:3px;-webkit-border-radius:3px;font-size:14px;color:#555;}
+        .search button{width:68px;height:26px;font-size:14px;color:#555;border:1px #3399FF solid;border-radius:3px;-webkit-border-radius:3px;background:-webkit-gradient(linear,left top,left bottom,from(#f6f6f6),to(#f1f1f1));-webkit-box-shadow:inset 1px 1px 1px #fff;cursor:pointer;}
+        .search span{position:absolute;top:0;right:0;}
+        .goog{background:-webkit-gradient(linear,left top,left bottom,from(#669900),to(#99cc00));padding:14px 0px 0px 0px;}
+        .web_site{margin-right:7px;}
+        .web_site li{float:left;width:33.3%;text-align:center;padding:0 1px 13px 10px;box-sizing:border-box;-webkit-box-sizing:border-box;}
+        .web_site li img{border:#3399FF 0px solid;border-radius:2px;}
+        a{text-decoration:none;}
+        a:link{color:#737f76;text-decoration:none;font-weight:bold}
+        a:visited{color:#737f76;}
+        a:hover{color:#99cc00;}
+        .blue{color:#ffffff;}
+        .blue a,.blue a:hover,.blue a:visited{color:#0098db;}
+        .bg1{background:-webkit-gradient(linear,left top,right top,from(#336600),to(#99cc00));}
+        .bg1 em{background:-webkit-gradient(linear,left top,left bottom,from(#99cc00),to(#669900));}
+        .list h1{background:#AAAAAA;width:100%;border-bottom:#d5d5d5 1px dotted;height:24px;line-height:24px;text-align:center;font-weight:bold;}
+        .list h1 a{font-size:12px;}
+        .list li{width:33.3%;float:left;height:33px;line-height:33px;text-align:left;-webkit-box-sizing:border-box;border-bottom:#e2e4e8 1px dotted;border-right:#e2e4e8 1px dotted;overflow:hidden;padding-left:10px;}
+        .list li a{display:block; font-size:14px}
+        .list li:nth-child(3n){border-right:none;}
+        footer{padding:10px 0;text-align:center;background:#191919;}
+        footer span{margin:0 13px;color:#c6cad0;}
+        .copy{margin:6px 0 20px;font-size:13px;color:#ccddbb;line-height:20px;}
+        .searcher {width:100%; float:left;height:33px;line-height:33px;text-align:left;-webkit-box-sizing:border-box;border-bottom:#e2e4e8 1px dotted;border-right:#e2e4e8 1px dotted;overflow:hidden;padding-left:10px;}
+        .arrow_holder {-webkit-box-sizing:border-box;float:left;height:34px;line-height:32px;text-align:center;width:10%;padding-right:2px;margin:0 0 10px;display:block;}
+        .title_holder {-webkit-box-sizing:border-box;float:left;height:34px;line-height:32px;text-align:center;width:80%;padding-right:2px;margin:0 0 10px;display:block; color:#555555;}
+        @charset "UTF-8";
+
+        .AccordionPanel {margin: 0px;padding: 0px; display: block;}
+        .AccordionPanelTab {background-color: #555555;border-bottom: solid 1px; border-color:#555555; color:#99cc00; margin: 0px;padding: 4px;}
+        .AccordionPanelContent {overflow: auto;	margin: 0px;padding: 0px;}
+        .AccordionPanelOpen .AccordionPanelTab {background-color: #555555;}
+        .AccordionPanelTabHover {color: #99CC00;}
+        .AccordionPanelOpen .AccordionPanelTabHover {color: #669900;}
+        .AccordionFocused .AccordionPanelTab {background-color: #555555;}
+
+    </style>
+</head>
+
+<body>
+<section>
+    <div class="goog" id="google">
+        <div class="search clearfix">
+            <form action="http://google.com/search" name="f1" target="_self">
+                <input type="text" name="q">
+                <input type="hidden" name="e" value="g_en">
+          <span>
+          <button type="submit">Google</button>
+          </span>
+            </form>
+        </div>
+        <div class="web_site  clearfix"></div>
+    </div>
+</section>
+
+<div style="margin-top:24px" class="web_site  clearfix">
+<div style="margin:auto; width: 300px;"><img class="logo"></div>
+</div>
+<footer>
+  <p><a href="http://www.internetdownloadmanager.com">By Tonec Inc.</a><span>|</span><a href="http://goo.gl/KIRjZY">New Version of IDM</a><span>|</span><a href="http://www.internetdownloadmanager.com/support/privacy.html">Privacy Policy</a></p>
+    <p class="copy">Copyright@ 2013 - 2023<br/>
+      Internet Download Manager (Tonec Inc). All Rights Reserved.</p>
+</footer>
+</body>
+</html>
